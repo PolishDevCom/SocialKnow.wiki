@@ -3,7 +3,7 @@
 <p align="center">
 
 <h1 align="center">SocialKnow's Wiki</h1>
-[Polish Dev Team #1](https://www.polishdev.com/?p=56) is developing SocialKnow that is a web application project that is a social networking site with a knowledge base. It is not supposed to be another Facebook, but a web application designed to gather people interested in a specific field and provide them with functions such as:
+Polish Dev Team #1 is currently developing SocialKnow that is a web application project that is a social networking site with a knowledge base. It is not supposed to be another Facebook, but a web application designed to gather people interested in a specific field and provide them with functions such as:
 
 * knowledge base,
 * the ability to create lists and evaluate specialists in this field,

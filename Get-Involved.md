@@ -1,4 +1,4 @@
-There are several ways for you to get involved in creation and improvments of SocialKnow project:
+There are several ways for you to get involved in creation and improvements of SocialKnow project:
 
 * [Follow PolishDev](#a-follow-polishdev)
 * [Report bugs and issues](#b-report-bugs-and-issues)

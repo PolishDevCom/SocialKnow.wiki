@@ -5,12 +5,48 @@
 1. [Overview](#overview)
    * [Authorization](#authorization)
 2. [Articles](#articles)
+   * [List of articles](#list-of-articles)
+   * [Details of article](#authorization)
+   * [Create article](#create-article)
+   * [Edit article](#edit-article)
+   * [Delete article](#delete-article)
 3. [Discussions](#discussions)
+   * [List of discussions](#list-of-discussions)
+   * [Details of discussion with list of posts](#details-of-discussion-with-list-of-posts)
+   * [Create discussion](#create-discussion)
+   * [Edit discussion](#edit-discussion)
+   * [Delete discussion](#delete-discussion)
+   * [Close discussion](#close-discussion)
+   * [Open discussion](#open-discussion)
+   * [Pin discussion](#pin-discussion)
+   * [Unpin discussion](#unpin-discussion)
 4. [Events](#events)
+   * [List of events](#list-of-events)
+   * [Details of event](#details-of-event)
+   * [Create new event](#create-new-event)
+   * [Edit event](#edit-event)
+   * [Delete event](#delete-event)
+   * [Subscribe event](#subscribe-event)
+   * [Unsubscribe event](#unsubscribe-event)
 5. [Photos](#photos)
+   * [Add photo](#add-photo)
+   * [Delete photo](#delete-photo)
+   * [Set photo main](#set-photo-main)
 6. [Posts](#posts)
+   * [Create new post](#create-new-post)
+   * [Delete post](#delete-post)
+   * [Edit post](#edit-post)
+   * [Pin post](#pin-post)
+   * [Unpin post](#unpin-post)
 7. [Profiles](#profiles)
+   * [Get profile](#get-profile)
 8. [User](#user)
+   * [Get current user](#get-current-user)
+   * [Delete user](#delete-user)
+   * [Register new user](#register-new-user)
+   * [Log in user](#log-in-user)
+   * [Add new role to user](#add-new-role-to-user)
+   * [Delete role from user](#delete-role-from-user)
 
 ## Overview
 API in current state has 7 endpoints:
@@ -23,6 +59,7 @@ API in current state has 7 endpoints:
 * User
 
 API will always respond in JSON format.
+Arguments to endpoints are also in JSON format.
 
 ### Authorization
 Authorization is performed using the JWT token.
@@ -30,9 +67,141 @@ For all API calls where authorization is needed headers are expected as:
 * `Authorization: Bearer <JWT_TOKEN>`
 
 ## Articles
+Endpoint for handling articles.
+
+### List of articles
+| Command    | Method | Route                   | Description                                             |
+|------------|--------|-------------------------|---------------------------------------------------------|
+| List| GET    | /{culture}/api/Articles              | Fetches lists of articles with selected pagination filter.|
+
+Call to this API method will retrive a list of articles.
+Response is paginated:
+* its default page size is 10 and cannot be higher than 25
+* default page number is 1 and cannot be lower than 1
+These can be changed in request.
+
+User can parametrize request:
+* PageNumber (default: 1) - will returns chosen page number, i.e. `en-US/api/Articles?PageNumber=2`
+* PageSize (default: 10) - will set size of page of response, i.e. `en-US/api/Articles?PageSize=4`
+
+Response data will be in the following format:
+```
+{
+  "data": [
+    {
+      "id": <guid>,
+      "title": <string>,
+      "image": <string>,
+      "abstract": <string>",
+      "content": <string>,
+      "createdBy": <string>,
+      "created": "2021-01-11T09:48:15.533Z"
+    }
+  ],
+  "succeeded": <bool>,
+  "errors": [
+    <string>
+  ],
+  "message": <string>,
+  "pageNumber": <int>,
+  "pageSize": <int>,
+  "firstPage": <string>,
+  "lastPage": <string>,
+  "totalPages": <int>,
+  "totalRecords": <int>,
+  "nextPage": <string>,
+  "previousPage": <string>
+}
+```
+Example response for `en-US/api/Articles?PageNumber=1&PageSize=2`:
+```json
+{
+  "pageNumber": 1,
+  "pageSize": 2,
+  "firstPage": "https://localhost:44324/en-US/api/Articles?pageNumber=1&pageSize=2",
+  "lastPage": "https://localhost:44324/en-US/api/Articles?pageNumber=2&pageSize=2",
+  "totalPages": 2,
+  "totalRecords": 3,
+  "nextPage": "https://localhost:44324/en-US/api/Articles?pageNumber=2&pageSize=2",
+  "previousPage": null,
+  "data": [
+    {
+      "id": "4057c24c-8afb-4f3f-9de9-c15b1d37fd3e",
+      "title": "Second Article",
+      "image": null,
+      "abstract": "Nulla ullamcorper justo ex, vel ultricies augue tincidunt porta. Phasellus eros lorem, vehicula tincidunt tempor consectetur, eleifend molestie urna.",
+      "content": "Duis tempus dolor nec ante ullamcorper consequat. Pellentesque sagittis mauris condimentum sollicitudin aliquet. Fusce tortor lorem, dignissim ac scelerisque at, blandit viverra leo. ",
+      "createdBy": "",
+      "created": "2020-12-17T09:11:46.262257"
+    },
+    {
+      "id": "435d9b5b-17d7-437a-9b02-a18f711ec775",
+      "title": "First Article",
+      "image": null,
+      "abstract": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis eros quam, scelerisque eu odio a, maximus gravida sapien. Proin velit sapien, placerat nec lorem sit amet, tempor egestas velit.",
+      "content": "In hac habitasse platea dictumst. Nulla efficitur justo eu nisi commodo blandit. Integer tempus sit amet urna a lobortis. Praesent lacus ipsum, accumsan vitae lectus eget, sodales dapibus diam.",
+      "createdBy": "",
+      "created": "2020-12-17T09:11:46.2615"
+    }
+  ],
+  "succeeded": true,
+  "errors": null,
+  "message": null
+}
+```
+### List of articles
+### Details of article
+### Create article
+### Edit article
+### Delete article
+
 ## Discussions
+
+### List of discussions
+### Details of discussion with list of posts
+### Create discussion
+### Edit discussion
+### Delete discussion
+### Close discussion
+### Open discussion
+### Pin discussion
+### Unpin discussion
+
 ## Events
+
+### List of events
+### Details of event
+### Create new event
+### Edit event
+### Delete event
+### Subscribe event
+### Unsubscribe event
+
 ## Photos
+
+### Add photo
+### Delete photo
+### Set photo main
+
 ## Posts
+
+### Create new post
+### Delete post
+### Edit post
+### Pin post
+### Unpin post
+
 ## Profiles
+
+### Get profile
+
 ## User
+
+### Get current user
+### Delete user
+### Register new user
+### Log in user
+### Add new role to user
+### Delete role from user
+
+

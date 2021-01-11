@@ -149,11 +149,89 @@ Example response for `en-US/api/Articles?PageNumber=1&PageSize=2`:
   "message": null
 }
 ```
+
 ### Details of article
+| Command    | Method | Route                   | Description                                             |
+|------------|--------|-------------------------|---------------------------------------------------------|
+| Details| GET    | /{culture}/api/Articles/{id}              | Fetches a single article by id.|
+
+Call to this API method will retrive a single article with selected id.
+Response data will be in the following format:
+```
+{
+  "id": <guid>,
+  "title": <string>,
+  "image": <string>,
+  "abstract": <string>",
+  "content": <string>,
+  "createdBy": <string>,
+  "created": "2021-01-11T09:48:15.533Z"
+}
+```
+Example response for `en-US/api/Articles/3fa85f64-5717-4562-b3fc-2c963f66afa6`:
+```json
+{
+  "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  "title": "Second Article",
+  "image": null,
+  "abstract": "Nulla ullamcorper justo ex, vel ultricies augue tincidunt porta. Phasellus eros lorem, vehicula tincidunt tempor consectetur, eleifend molestie urna.",
+  "content": "Duis tempus dolor nec ante ullamcorper consequat. Pellentesque sagittis mauris condimentum sollicitudin aliquet. Fusce tortor lorem, dignissim ac scelerisque at, blandit viverra leo. ",
+  "createdBy": "",
+  "created": "2020-12-17T09:11:46.262257"
+}
+```
 
 ### Create article
+| Command    | Method | Route                   | Description                                             |
+|------------|--------|-------------------------|---------------------------------------------------------|
+| Create| POST    | /{culture}/api/Articles              | Adds a new article.|
+
+Call to this API method will result in the creation of a new article according to the arguments passed in the request body. The format of the arguments in the request body is JSON.
+
+Request body will be in the following format:
+```
+{
+  "id": <guid>,
+  "title": <string>,
+  "image": <string>,
+  "abstract": <string>",
+  "content": <string>
+}
+```
+
+The response to this call will return id of newly created article:
+```
+{
+  <guid>
+}
+```
+
 ### Edit article
+| Update    | Method | Route                   | Description                                             |
+|------------|--------|-------------------------|---------------------------------------------------------|
+| Details| PUT    | /{culture}/api/Articles/{id}              | Updates an existing article selected by id.|
+
+Call to this API method will result in the updating an article with selected id. Arguments are passed in the request body. The format of the arguments in the request body is JSON.
+
+Request body will be in the following format:
+```
+{
+  "id": <guid>,
+  "title": <string>,
+  "image": <string>,
+  "abstract": <string>",
+  "content": <string>
+}
+```
+The response to this call will return status code 204 if article was edited correctly.
+
 ### Delete article
+| Command    | Method | Route                   | Description                                             |
+|------------|--------|-------------------------|---------------------------------------------------------|
+| Delete| DELETE    | /{culture}/api/Articles/{id}              | Deletes an article with selected id.|
+
+Call to this API method will result in deleting an article with selected id.
+The response to this call will return status code 204 if article was deleted correctly.
 
 ## Discussions
 Endpoint for handling discussions.

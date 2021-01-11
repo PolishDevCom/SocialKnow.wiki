@@ -4,6 +4,7 @@
 
 1. [Overview](#overview)
    * [Authorization](#authorization)
+   * [Localization](#localization)
 2. [Articles](#articles)
    * [List of articles](#list-of-articles)
    * [Details of article](#authorization)
@@ -65,6 +66,8 @@ Arguments to endpoints are also in JSON format.
 Authorization is performed using the JWT token.
 For all API calls where authorization is needed headers are expected as:
 * `Authorization: Bearer <JWT_TOKEN>`
+
+### Localization
 
 ## Articles
 Endpoint for handling articles.
@@ -506,6 +509,42 @@ Endpoint for handling posts.
 Endpoint for handling profiles.
 
 ### Get profile
+
+| Command    | Method | Route                   | Description                                             |
+|------------|--------|-------------------------|---------------------------------------------------------|
+| Details| GET    | /{culture}/api/Profiles/{username}              | Fetches a single user profile by username.|
+
+Call to this API method will retrive a single user profile by username.
+Response data will be in the following format:
+```
+{
+  "username": <string>,
+  "image": <string>,
+  "bio": <string>,
+  "photos": [
+    {
+      "id": <string>,
+      "url": <string>,
+      "isMain": <bool>
+    }
+  ]
+}
+```
+Example response for `en-US/api/Profiles/bob`:
+```json
+{
+  "username": "bob",
+  "image": "https://res.cloudinary.com/socialknow/image/upload/v2508200349/c2y3qalp4uumwfxdzxmo.jpg",
+  "bio": null,
+  "photos": [
+    {
+      "id": "c2y3qalp4ugmwfxdzxmo",
+      "url": "https://res.cloudinary.com/socialknow/image/upload/v2508200349/c2y3qalp4uumwfxdzxmo.jpg",
+      "isMain": true
+    }
+  ]
+}
+```
 
 ## User
 Endpoint for handling users and roles.

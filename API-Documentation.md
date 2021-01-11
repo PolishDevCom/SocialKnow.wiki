@@ -149,13 +149,14 @@ Example response for `en-US/api/Articles?PageNumber=1&PageSize=2`:
   "message": null
 }
 ```
-### List of articles
 ### Details of article
+
 ### Create article
 ### Edit article
 ### Delete article
 
 ## Discussions
+Endpoint for handling discussions.
 
 ### List of discussions
 ### Details of discussion with list of posts
@@ -168,6 +169,7 @@ Example response for `en-US/api/Articles?PageNumber=1&PageSize=2`:
 ### Unpin discussion
 
 ## Events
+Endpoint for handling articles.
 
 ### List of events
 ### Details of event
@@ -178,12 +180,14 @@ Example response for `en-US/api/Articles?PageNumber=1&PageSize=2`:
 ### Unsubscribe event
 
 ## Photos
+Endpoint for handling photos.
 
 ### Add photo
 ### Delete photo
 ### Set photo main
 
 ## Posts
+Endpoint for handling posts.
 
 ### Create new post
 ### Delete post
@@ -192,10 +196,12 @@ Example response for `en-US/api/Articles?PageNumber=1&PageSize=2`:
 ### Unpin post
 
 ## Profiles
+Endpoint for handling profiles.
 
 ### Get profile
 
 ## User
+Endpoint for handling users and roles.
 
 ### Get current user
 ### Delete user

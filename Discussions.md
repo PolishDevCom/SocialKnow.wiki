@@ -1,6 +1,7 @@
 # Discussions
 Endpoint for handling discussions.
 
+## Table of Contents
 * [Discussions](#discussions)
    * [List of discussions](#list-of-discussions)
    * [Details of discussion with list of posts](#details-of-discussion-with-list-of-posts)

@@ -36,7 +36,10 @@ Currently there are two cultures implemented:
 * en-US - errors and messages in English
 * pl-PL - errors and messages in Polish
 
-To select the appropriate language, it should be placed in the query url in the {culture} part.
+To select the appropriate language, it should be placed in the request URI in the `{culture}` part of the URI.
+Example:
+`en-US/api/Articles`
+`pl-PL/api/Events/subscribe`
 
 [articles]: https://github.com/UgzSourceCode/SocialKnow/wiki/Articles
 [discussions]: https://github.com/UgzSourceCode/SocialKnow/wiki/Discussions

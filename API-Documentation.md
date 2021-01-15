@@ -33,8 +33,8 @@ For all API calls where authorization is needed headers are expected as:
 
 ### Localization
 Currently there are two cultures implemented:
-* en-US - errors and messages in english,
-* pl-PL - errors and messages in polish
+* en-US - errors and messages in English
+* pl-PL - errors and messages in Polish
 
 To select the appropriate language, it should be placed in the query url in the {culture} part.
 

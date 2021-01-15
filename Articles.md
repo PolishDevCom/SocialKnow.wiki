@@ -3,14 +3,14 @@ Endpoint for handling articles.
 
 ## Table of Contents
 
-* [Actions](#actions)
+* [Articles](#articles)
   * [List of articles](#list-of-articles)
   * [Details of article](#authorization)
   * [Create article](#create-article)
   * [Edit article](#edit-article)
   * [Delete article](#delete-article)
 
-## Actions
+## Articles
 ### List of articles
 | Command    | Method | Route                   | Description                                             |
 |------------|--------|-------------------------|---------------------------------------------------------|

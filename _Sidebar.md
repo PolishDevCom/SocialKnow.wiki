@@ -3,6 +3,7 @@
 * [Get Involved][getinvolved]
 * [Developer's Guide][devguide]
   * [API Documentation][apidoc]
+    * [API Documentation][apidoc]
 * [Contact][contact]
 
 [home]: https://github.com/UgzSourceCode/SocialKnow/wiki/home

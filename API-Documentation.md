@@ -449,7 +449,7 @@ Example response for `en-US/api/Discussions/dc08ef2d-3445-42d5-9c14-6dd3e5103681
 
 | Command    | Method | Route                   | Description                                             |
 |------------|--------|-------------------------|---------------------------------------------------------|
-| Create| POST    | /{culture}/api/Discussion              | Adds a new discussion.|
+| Create| POST    | /{culture}/api/Discussions              | Adds a new discussion.|
 
 Call to this API method will result in the creation of a new discussion according to the arguments passed in the request body. The format of the arguments in the request body is JSON.
 
@@ -463,7 +463,7 @@ Request body will be in the following format:
 }
 ```
 
-The response to this call will return id of newly created article:
+The response to this call will return id of newly created discussion:
 ```
 {
   <guid>
@@ -473,7 +473,7 @@ The response to this call will return id of newly created article:
 ### Edit discussion
 | Update    | Method | Route                   | Description                                             |
 |------------|--------|-------------------------|---------------------------------------------------------|
-| Details| PUT    | /{culture}/api/Discussion/{id}              | Updates an existing discussion selected by id.|
+| Details| PUT    | /{culture}/api/Discussions/{id}              | Updates an existing discussion selected by id.|
 
 Call to this API method will result in the updating an discussion with selected id. Arguments are passed in the request body. The format of the arguments in the request body is JSON.
 
@@ -491,7 +491,7 @@ The response to this call will return status code 204 if a discussion was edited
 
 | Command    | Method | Route                   | Description                                             |
 |------------|--------|-------------------------|---------------------------------------------------------|
-| Delete| DELETE    | /{culture}/api/Articles/{id}              | Deletes a discussion with selected id.|
+| Delete| DELETE    | /{culture}/api/Discussions/{id}              | Deletes a discussion with selected id.|
 
 Call to this API method will result in deleting a discussion with selected id.
 The response to this call will return status code 204 if article was deleted correctly.
@@ -500,7 +500,7 @@ The response to this call will return status code 204 if article was deleted cor
 
 | Command    | Method | Route                   | Description                                             |
 |------------|--------|-------------------------|---------------------------------------------------------|
-| Close| PUT| /{culture}/api/Discussion/{id}/close              | Closes an existing open discussion selected by id.|
+| Close| PUT| /{culture}/api/Discussions/{id}/close              | Closes an existing opened discussion selected by id.|
 
 Call to this API method will result in closing a discussion with selected id.
 The response to this call will return status code 204 if a discussion was closed correctly.
@@ -509,7 +509,7 @@ The response to this call will return status code 204 if a discussion was closed
 
 | Command    | Method | Route                   | Description                                             |
 |------------|--------|-------------------------|---------------------------------------------------------|
-| Open| PUT| /{culture}/api/Discussion/{id}/open              | Opens an existing closed discussion selected by id.|
+| Open| PUT| /{culture}/api/Discussions/{id}/open              | Opens an existing closed discussion selected by id.|
 
 Call to this API method will result in opening a discussion with selected id.
 The response to this call will return status code 204 if a discussion was opened correctly.
@@ -518,7 +518,7 @@ The response to this call will return status code 204 if a discussion was opened
 
 | Command    | Method | Route                   | Description                                             |
 |------------|--------|-------------------------|---------------------------------------------------------|
-| Pin| PUT| /{culture}/api/Discussion/{id}/pin              | Pins an existing discussion selected by id.|
+| Pin| PUT| /{culture}/api/Discussions/{id}/pin              | Pins an existing discussion selected by id.|
 
 Call to this API method will result in pinning a discussion with selected id.
 The response to this call will return status code 204 if a discussion was pinned correctly.
@@ -527,13 +527,13 @@ The response to this call will return status code 204 if a discussion was pinned
 
 | Command    | Method | Route                   | Description                                             |
 |------------|--------|-------------------------|---------------------------------------------------------|
-| Unpin| PUT| /{culture}/api/Discussion/{id}/unpin              | Unpins an existing discussion selected by id.|
+| Unpin| PUT| /{culture}/api/Discussions/{id}/unpin              | Unpins an existing discussion selected by id.|
 
 Call to this API method will result in unpinning a discussion with selected id.
 The response to this call will return status code 204 if a discussion was unpinned correctly.
 
 ## Events
-Endpoint for handling articles.
+Endpoint for handling events.
 
 ### List of events
 
@@ -718,7 +718,7 @@ Request body will be in the following format:
 }
 ```
 
-The response to this call will return id of newly created article:
+The response to this call will return id of newly created event:
 ```
 {
   <guid>
@@ -744,7 +744,7 @@ Request body will be in the following format:
    "venue": <string>
 }
 ```
-The response to this call will return status code 204 if event was edited correctly.
+The response to this call will return status code 204 if an event was edited correctly.
 
 ### Delete article
 | Command    | Method | Route                   | Description                                             |
@@ -752,7 +752,7 @@ The response to this call will return status code 204 if event was edited correc
 | Delete| DELETE    | /{culture}/api/Events/{id}              | Deletes an event with selected id.|
 
 Call to this API method will result in deleting an event with selected id.
-The response to this call will return status code 204 if article was deleted correctly.
+The response to this call will return status code 204 if an event was deleted correctly.
 
 ### Subscribe event
 
@@ -776,8 +776,38 @@ The response to this call will return status code 204 if user was unsubscribed c
 Endpoint for handling photos.
 
 ### Add photo
+
+| Command    | Method | Route                   | Description                                             |
+|------------|--------|-------------------------|---------------------------------------------------------|
+| Add| POST    | /{culture}/api/Photos| Adds a new photo.|
+
+Call to this API method will result in the creation of a new photo. The new photo is binary file that comes from form.
+
+The response to this call will return data of newly created photo:
+```
+{
+  "id": <string>,
+  "url": <string>,
+  "isMain": <bool>
+}
+```
 ### Delete photo
+
+| Command    | Method | Route                   | Description                                             |
+|------------|--------|-------------------------|---------------------------------------------------------|
+| Delete| DELETE | /{culture}/api/Photos/{id}              | Deletes a photo with selected id.|
+
+Call to this API method will result in deleting photo with selected id.
+The response to this call will return status code 204 if a photo was deleted correctly.
+
 ### Set photo main
+
+| Command    | Method | Route                   | Description                                             |
+|------------|--------|-------------------------|---------------------------------------------------------|
+| SetMain| PUT| /{culture}/api/Events/{id}/subscribe              | Sets photo with selected id as a main photo.|
+
+Call to this API method will result in setting a photo with selected id as a main user photo.
+The response to this call will return status code 204 if photo was set correctly as a main photo.
 
 ## Posts
 Endpoint for handling posts.

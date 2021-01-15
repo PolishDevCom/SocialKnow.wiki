@@ -5,13 +5,13 @@
 1. [Overview](#overview)
    * [Authorization](#authorization)
    * [Localization](#localization)
-2. [Articles](#articles)
-3. [Discussions](#discussions)
-4. [Events](#events)
-5. [Photos](#photos)
-6. [Posts](#posts)
-7. [Profiles](#profiles)
-8. [User](#user)
+2. [Articles](articles)
+3. [Discussions](discussions)
+4. [Events](events)
+5. [Photos](photos)
+6. [Posts](posts)
+7. [Profiles](profiles)
+8. [User](user)
 
 ## Overview
 API in current state has 7 endpoints:

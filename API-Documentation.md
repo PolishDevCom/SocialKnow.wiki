@@ -37,3 +37,11 @@ Currently there are two cultures implemented:
 * pl-PL - errors and messages in polish
 
 To select the appropriate language, it should be placed in the query url in the {culture} part.
+
+[articles]: https://github.com/UgzSourceCode/SocialKnow/wiki/Articles
+[discussions]: https://github.com/UgzSourceCode/SocialKnow/wiki/Discussions
+[events]: https://github.com/UgzSourceCode/SocialKnow/wiki/Events
+[photos]: https://github.com/UgzSourceCode/SocialKnow/wiki/Photos
+[posts]: https://github.com/UgzSourceCode/SocialKnow/wiki/Posts
+[profiles]: https://github.com/UgzSourceCode/SocialKnow/wiki/Profiles
+[user]: https://github.com/UgzSourceCode/SocialKnow/wiki/User

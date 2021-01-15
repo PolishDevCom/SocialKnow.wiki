@@ -3,12 +3,12 @@ Endpoint for handling articles.
 
 ## Table of Contents
 
-[Actions](#actions)
-* [List of articles](#list-of-articles)
-* [Details of article](#authorization)
-* [Create article](#create-article)
-* [Edit article](#edit-article)
-* [Delete article](#delete-article)
+* [Actions](#actions)
+  * [List of articles](#list-of-articles)
+  * [Details of article](#authorization)
+  * [Create article](#create-article)
+  * [Edit article](#edit-article)
+  * [Delete article](#delete-article)
 
 ## Actions
 ### List of articles

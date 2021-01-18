@@ -179,7 +179,7 @@ Example response for `en-US/api/Events/1ab6877d-5b2c-4e65-944d-4782a3093638`:
   ]
 }
 ```
-### Create event
+### Create new event
 
 #### Permission : Only logged users are allowed.
 

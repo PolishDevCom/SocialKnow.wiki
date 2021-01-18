@@ -32,7 +32,8 @@ For all API calls where authorization is needed headers are expected as:
 * `Authorization: Bearer <JWT_TOKEN>`
 
 ### Localization
-To select the appropriate localization, it culture should be placed in the request URI in the `{culture}` part of the URI.
+To select the appropriate localization, the culture type should be placed in the request URI in the `{culture}` part of the URI.
+
 Currently there are two cultures implemented:
 * en-US - errors and messages in English i.e. `en-US/api/Articles`
 * pl-PL - errors and messages in Polish i.e. `pl-PL/api/Events/subscribe`

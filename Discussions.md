@@ -16,6 +16,8 @@ Endpoint for handling discussions.
 ## Discussions
 ### List of discussions
 
+#### Permission : Only logged users are allowed.
+
 | Command    | Method | Route                   | Description                                             |
 |------------|--------|-------------------------|---------------------------------------------------------|
 | List| GET    | /{culture}/api/Discussion              | Fetches lists of discussion with selected pagination filter.|
@@ -135,6 +137,8 @@ Example response for `en-US/api/Discussions?PageNumber=2&PageSize=3`:
 
 ### Details of discussion with list of posts
 
+#### Permission : Only logged users are allowed.
+
 | Command    | Method | Route                   | Description                                             |
 |------------|--------|-------------------------|---------------------------------------------------------|
 | Details| GET    | /{culture}/api/Discussions/{id}              | Feteches a single discussion by id with releted posts filtered by pagination filter|
@@ -222,6 +226,8 @@ Example response for `en-US/api/Discussions/dc08ef2d-3445-42d5-9c14-6dd3e5103681
 
 ### Create discussion
 
+#### Permission : Only logged users are allowed.
+
 | Command    | Method | Route                   | Description                                             |
 |------------|--------|-------------------------|---------------------------------------------------------|
 | Create| POST    | /{culture}/api/Discussions              | Adds a new discussion.|
@@ -246,6 +252,9 @@ The response to this call will return id of newly created discussion:
 ```
 
 ### Edit discussion
+
+#### Permission : Only discussion owner is allowed.
+
 | Update    | Method | Route                   | Description                                             |
 |------------|--------|-------------------------|---------------------------------------------------------|
 | Details| PUT    | /{culture}/api/Discussions/{id}              | Updates an existing discussion selected by id.|
@@ -264,6 +273,8 @@ The response to this call will return status code 204 if a discussion was edited
 
 ### Delete discussion
 
+#### Permission : Only logged users with administrator or moderator role are allowed.
+
 | Command    | Method | Route                   | Description                                             |
 |------------|--------|-------------------------|---------------------------------------------------------|
 | Delete| DELETE    | /{culture}/api/Discussions/{id}              | Deletes a discussion with selected id.|
@@ -272,6 +283,8 @@ Call to this API method will result in deleting a discussion with selected id.
 The response to this call will return status code 204 if article was deleted correctly.
 
 ### Close discussion
+
+#### Permission : Only logged users with administrator or moderator role are allowed.
 
 | Command    | Method | Route                   | Description                                             |
 |------------|--------|-------------------------|---------------------------------------------------------|
@@ -282,6 +295,8 @@ The response to this call will return status code 204 if a discussion was closed
 
 ### Open discussion
 
+#### Permission : Only logged users with administrator or moderator role are allowed.
+
 | Command    | Method | Route                   | Description                                             |
 |------------|--------|-------------------------|---------------------------------------------------------|
 | Open| PUT| /{culture}/api/Discussions/{id}/open              | Opens an existing closed discussion selected by id.|
@@ -291,6 +306,8 @@ The response to this call will return status code 204 if a discussion was opened
 
 ### Pin discussion
 
+#### Permission : Only logged users with administrator or moderator role are allowed.
+
 | Command    | Method | Route                   | Description                                             |
 |------------|--------|-------------------------|---------------------------------------------------------|
 | Pin| PUT| /{culture}/api/Discussions/{id}/pin              | Pins an existing discussion selected by id.|
@@ -299,6 +316,8 @@ Call to this API method will result in pinning a discussion with selected id.
 The response to this call will return status code 204 if a discussion was pinned correctly.
 
 ### Unpin discussion
+
+#### Permission : Only logged users with administrator or moderator role are allowed.
 
 | Command    | Method | Route                   | Description                                             |
 |------------|--------|-------------------------|---------------------------------------------------------|

@@ -12,9 +12,13 @@ Endpoint for handling articles.
 
 ## Articles
 ### List of articles
+
+#### Permission : Anonymous users are allowed.
+
 | Command    | Method | Route                   | Description                                             |
 |------------|--------|-------------------------|---------------------------------------------------------|
 | List| GET    | /{culture}/api/Articles              | Fetches lists of articles with selected pagination filter.|
+
 
 Call to this API method will retrive a list of articles.
 Response is paginated:
@@ -93,6 +97,9 @@ Example response for `en-US/api/Articles?PageNumber=1&PageSize=2`:
 ```
 
 ### Details of article
+
+#### Permission : Anonymous users are allowed.
+
 | Command    | Method | Route                   | Description                                             |
 |------------|--------|-------------------------|---------------------------------------------------------|
 | Details| GET    | /{culture}/api/Articles/{id}              | Fetches a single article by id.|
@@ -124,6 +131,9 @@ Example response for `en-US/api/Articles/3fa85f64-5717-4562-b3fc-2c963f66afa6`:
 ```
 
 ### Create article
+
+#### Permission : Only logged users with administrator or moderator role are allowed.
+
 | Command    | Method | Route                   | Description                                             |
 |------------|--------|-------------------------|---------------------------------------------------------|
 | Create| POST    | /{culture}/api/Articles              | Adds a new article.|
@@ -149,6 +159,9 @@ The response to this call will return id of newly created article:
 ```
 
 ### Edit article
+
+#### Permission : Only logged users with administrator or moderator role are allowed.
+
 | Update    | Method | Route                   | Description                                             |
 |------------|--------|-------------------------|---------------------------------------------------------|
 | Details| PUT    | /{culture}/api/Articles/{id}              | Updates an existing article selected by id.|
@@ -168,6 +181,9 @@ Request body will be in the following format:
 The response to this call will return status code 204 if article was edited correctly.
 
 ### Delete article
+
+#### Permission : Only logged users with administrator or moderator role are allowed.
+
 | Command    | Method | Route                   | Description                                             |
 |------------|--------|-------------------------|---------------------------------------------------------|
 | Delete| DELETE    | /{culture}/api/Articles/{id}              | Deletes an article with selected id.|

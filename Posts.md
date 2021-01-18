@@ -12,6 +12,8 @@ Endpoint for handling posts.
 ## Posts
 ### Create new post
 
+#### Permission : Only authorized users are allowed.
+
 | Command    | Method | Route                   | Description                                             |
 |------------|--------|-------------------------|---------------------------------------------------------|
 | Create| POST    | /{culture}/api/Posts | Adds a new post.|
@@ -36,6 +38,8 @@ The response to this call will return id of newly created post:
 
 ### Edit post
 
+#### Permission : Only post owner is allowed.
+
 | Update    | Method | Route                   | Description                                             |
 |------------|--------|-------------------------|---------------------------------------------------------|
 | Details| PUT    | /{culture}/api/Posts/{id}              | Updates an existing post selected by id.|
@@ -53,6 +57,8 @@ The response to this call will return status code 204 if a post was edited corre
 
 ### Delete post
 
+#### Permission : Only post owner is allowed.
+
 | Command    | Method | Route                   | Description                                             |
 |------------|--------|-------------------------|---------------------------------------------------------|
 | Delete| DELETE    | /{culture}/api/Posts/{id}              | Deletes a post with selected id.|
@@ -62,6 +68,8 @@ The response to this call will return status code 204 if a post was deleted corr
 
 ### Pin post
 
+#### Permission : Only logged users with administrator or moderator role are allowed.
+
 | Command    | Method | Route                   | Description                                             |
 |------------|--------|-------------------------|---------------------------------------------------------|
 | Pin| PUT| /{culture}/api/Posts/{id}/pin              | Pins an existing post selected by id.|
@@ -70,6 +78,9 @@ Call to this API method will result in pinning a post with selected id.
 The response to this call will return status code 204 if a post was pinned correctly.
 
 ### Unpin post
+
+#### Permission : Only logged users with administrator or moderator role are allowed.
+
 | Command    | Method | Route                   | Description                                             |
 |------------|--------|-------------------------|---------------------------------------------------------|
 | Unpin| PUT| /{culture}/api/Posts/{id}/unpin              | Unpins an existing post selected by id.|

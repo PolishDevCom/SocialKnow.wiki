@@ -8,6 +8,8 @@ Endpoint for handling profiles.
 ## Profiles
 ### Get profile
 
+#### Permission : Only logged users are allowed.
+
 | Command    | Method | Route                   | Description                                             |
 |------------|--------|-------------------------|---------------------------------------------------------|
 | Details| GET    | /{culture}/api/Profiles/{username}              | Fetches a single user profile by username.|

@@ -12,6 +12,9 @@ Endpoint for handling users and roles.
 
 ## User
 ### Get current user
+
+#### Permission : Only logged users are allowed.
+
 | Command    | Method | Route                   | Description                                             |
 |------------|--------|-------------------------|---------------------------------------------------------|
 | CurrentUser| GET    | /{culture}/api/User              | Fetches a current logged user.|
@@ -35,6 +38,9 @@ Example response for `en-US/api/User`:
 ```
 
 ### Delete user
+
+#### Permission : Only logged users are allowed.
+
 | Command    | Method | Route                   | Description                                             |
 |------------|--------|-------------------------|---------------------------------------------------------|
 | Delete| DELETE| /{culture}/api/User              | Delete selected user by username.|
@@ -45,6 +51,8 @@ Example request to delete user with username "Bob":
 The response to this call will return status code 204 if an user was deleted correctly.
 
 ### Register new user
+
+#### Permission : Anonymous users are allowed.
 
 | Command    | Method | Route                   | Description                                             |
 |------------|--------|-------------------------|---------------------------------------------------------|
@@ -72,6 +80,8 @@ The response to this call will return data of newly created user:
 
 ### Log in user
 
+#### Permission : Anonymous users are allowed.
+
 | Command    | Method | Route                   | Description                                             |
 |------------|--------|-------------------------|---------------------------------------------------------|
 | Login| POST    | /{culture}/api/User/login| Logs in an existing user.|
@@ -97,6 +107,8 @@ The response to this call will return data of logged in user:
 
 ### Add new role to user
 
+#### Permission : Only logged users with administrator or moderator role are allowed.
+
 | Command    | Method | Route                   | Description                                             |
 |------------|--------|-------------------------|---------------------------------------------------------|
 | AdRoleToUser| POST    | /{culture}/api/User/role| Adds new role to selected user.|
@@ -114,6 +126,8 @@ Request body will be in the following format:
 The response to this call will return status code 204 if a role was assigned correctly.
 
 ### Delete role from user
+
+#### Permission : Only logged users with administrator or moderator role are allowed.
 
 | Command    | Method | Route                   | Description                                             |
 |------------|--------|-------------------------|---------------------------------------------------------|

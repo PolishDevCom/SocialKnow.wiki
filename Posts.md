@@ -12,7 +12,7 @@ Endpoint for handling posts.
 ## Posts
 ### Create new post
 
-#### Permission : Only authorized users are allowed.
+#### Permission : Only logged users are allowed.
 
 | Command    | Method | Route                   | Description                                             |
 |------------|--------|-------------------------|---------------------------------------------------------|

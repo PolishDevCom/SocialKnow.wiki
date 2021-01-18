@@ -14,6 +14,8 @@ Endpoint for handling events.
 ## Events
 ### List of events
 
+#### Permission : Only logged users are allowed.
+
 | Command    | Method | Route                   | Description                                             |
 |------------|--------|-------------------------|---------------------------------------------------------|
 | List| GET    | /{culture}/api/Events              | Fetches lists of events with selected pagination filter.|
@@ -127,6 +129,8 @@ Example response for `en-US/api/Events?PageNumber=2&PageSize=3`:
 
 ### Details of event
 
+#### Permission : Only logged users are allowed.
+
 | Command    | Method | Route                   | Description                                             |
 |------------|--------|-------------------------|---------------------------------------------------------|
 | Details| GET    | /{culture}/api/Events/{id}              | Fetches a single event by id.|
@@ -175,6 +179,9 @@ Example response for `en-US/api/Events/1ab6877d-5b2c-4e65-944d-4782a3093638`:
   ]
 }
 ```
+### Create event
+
+#### Permission : Only logged users are allowed.
 
 | Command    | Method | Route                   | Description                                             |
 |------------|--------|-------------------------|---------------------------------------------------------|
@@ -203,6 +210,9 @@ The response to this call will return id of newly created event:
 ```
 
 ### Edit event
+
+#### Permission : Only user that is event host is allowed.
+
 | Update    | Method | Route                   | Description                                             |
 |------------|--------|-------------------------|---------------------------------------------------------|
 | Details| PUT    | /{culture}/api/Events/{id}              | Updates an existing event selected by id.|
@@ -224,6 +234,9 @@ Request body will be in the following format:
 The response to this call will return status code 204 if an event was edited correctly.
 
 ### Delete event
+
+#### Permission : Only user that is event host is allowed.
+
 | Command    | Method | Route                   | Description                                             |
 |------------|--------|-------------------------|---------------------------------------------------------|
 | Delete| DELETE    | /{culture}/api/Events/{id}              | Deletes an event with selected id.|
@@ -233,6 +246,8 @@ The response to this call will return status code 204 if an event was deleted co
 
 ### Subscribe event
 
+#### Permission : Only logged users are allowed.
+
 | Command    | Method | Route                   | Description                                             |
 |------------|--------|-------------------------|---------------------------------------------------------|
 | Subscribe | POST    | /{culture}/api/Events/{id}/subscribe              | Subscribes user to event with selected id.|
@@ -241,6 +256,8 @@ Call to this API method will result in subscribing current logged user to event 
 The response to this call will return status code 204 if user was subscribed correctly to the event.
 
 ### Unsubscribe event
+
+#### Permission : Only logged users are allowed.
 
 | Command    | Method | Route                   | Description                                             |
 |------------|--------|-------------------------|---------------------------------------------------------|

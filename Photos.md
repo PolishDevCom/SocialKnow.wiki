@@ -10,6 +10,8 @@ Endpoint for handling photos.
 ## Photos
 ### Add photo
 
+#### Permission : Only logged users are allowed.
+
 | Command    | Method | Route                   | Description                                             |
 |------------|--------|-------------------------|---------------------------------------------------------|
 | Add| POST    | /{culture}/api/Photos| Adds a new photo.|
@@ -26,6 +28,8 @@ The response to this call will return data of newly created photo:
 ```
 ### Delete photo
 
+#### Permission : Only logged users are allowed.
+
 | Command    | Method | Route                   | Description                                             |
 |------------|--------|-------------------------|---------------------------------------------------------|
 | Delete| DELETE | /{culture}/api/Photos/{id}              | Deletes a photo with selected id.|
@@ -34,6 +38,8 @@ Call to this API method will result in deleting photo with selected id.
 The response to this call will return status code 204 if a photo was deleted correctly.
 
 ### Set photo main
+
+#### Permission : Only logged users are allowed.
 
 | Command    | Method | Route                   | Description                                             |
 |------------|--------|-------------------------|---------------------------------------------------------|

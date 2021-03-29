@@ -108,7 +108,7 @@ The response to this call will return data of logged in user:
 
 ### Log out user
 
-#### Permission : Only logged users are allowed.d.
+#### Permission : Only logged users are allowed.
 
 | Command    | Method | Route                   | Description                                             |
 |------------|--------|-------------------------|---------------------------------------------------------|

@@ -7,6 +7,7 @@ Endpoint for handling users and roles.
    * [Delete user](#delete-user)
    * [Register new user](#register-new-user)
    * [Log in user](#log-in-user)
+   * [Log out user](#log-out-user)
    * [Add new role to user](#add-new-role-to-user)
    * [Delete role from user](#delete-role-from-user)
 
@@ -104,6 +105,18 @@ The response to this call will return data of logged in user:
   "image": <string>
 }
 ```
+
+### Log out user
+
+#### Permission : Only logged users are allowed.d.
+
+| Command    | Method | Route                   | Description                                             |
+|------------|--------|-------------------------|---------------------------------------------------------|
+| Logout| POST    | /{culture}/api/User/logout| Logs out a current user.|
+
+Call to this API method will result in the logging out a current user and saving user's token to blacklist till the end of token's lifetime.
+
+The response to this call will return no content anwser.
 
 ### Add new role to user
 
